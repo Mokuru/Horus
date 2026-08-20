@@ -1031,7 +1031,7 @@ body {
         border-radius: 8px 2px 8px 2px;
     }
     .manuscript-content {
-        font-size: clamp(0.8rem, 2vw, 0.95rem);
+        font-size: clamp(1.0rem, 2.5vw, 1.2rem);
         max-height: 45vh;
     }
     .manuscript-container {
