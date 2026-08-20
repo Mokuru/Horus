@@ -373,8 +373,8 @@ body {
 
 .manuscript-content {
     color: #2c1810;
-    font-size: clamp(0.85rem, 1.3vw, 1.1rem);
-    line-height: 1.9;
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+    line-height: 2.2;
     text-align: justify;
     font-family: 'Georgia', serif;
     padding: 0 0.5rem;
@@ -1031,7 +1031,7 @@ body {
         border-radius: 8px 2px 8px 2px;
     }
     .manuscript-content {
-        font-size: clamp(1.0rem, 2.5vw, 1.2rem);
+        font-size: clamp(1.0rem, 2.5vw, 1.3rem);
         max-height: 45vh;
     }
     .manuscript-container {
@@ -1101,7 +1101,7 @@ body {
         box-shadow: 0 0 0 1px var(--gold-color), 0 0 0 4px var(--parchment-dark), 0 0 0 5px var(--gold-color), 0 10px 30px rgba(0,0,0,0.5);
     }
     .manuscript-content {
-        font-size: clamp(0.7rem, 2.2vw, 0.85rem);
+        font-size: clamp(0.9rem, 2.8vw, 1.1rem);
         max-height: 40vh;
         padding: 0 0.2rem;
     }
@@ -1223,7 +1223,7 @@ body {
         padding: 0.6rem 0.8rem !important;
     }
     .manuscript-content {
-        font-size: clamp(0.6rem, 2.5vw, 0.75rem) !important;
+        font-size: clamp(0.8rem, 3.0vw, 1.0rem) !important;
         max-height: 35vh !important;
     }
     .manuscript-content p {
