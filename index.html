@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clash Royale by Laaouatni Anas</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- ДОПОЛНИТЕЛЬНЫЙ CSS ДЛЯ НОВЫХ КАРТИН --- */
+        .floating-art-container {
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            padding: 0 2%;
+            box-sizing: border-box;
+        }
+
+        .floating-art {
+            width: 160px;
+            max-width: 20vw;
+            height: 80vh;
+            max-height: 700px;
+            object-fit: cover;
+            border-radius: 16px 4px 16px 4px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 0 2px #c9a84c, 0 0 0 4px rgba(0, 0, 0, 0.5);
+            filter: sepia(0.3) saturate(0.9) brightness(0.9);
+            transition: transform 0.5s ease, filter 0.5s ease, box-shadow 0.5s ease;
+            opacity: 0.85;
+            animation: floatVertical 4s ease-in-out infinite alternate;
+            transform-origin: center center;
+            will-change: transform;
+        }
+
+        .floating-art.left {
+            align-self: center;
+            animation-delay: 0s;
+        }
+
+        .floating-art.right {
+            align-self: center;
+            animation-delay: 2s;
+        }
+
+        .floating-art:hover {
+            filter: sepia(0) saturate(1.2) brightness(1.1);
+            opacity: 1;
+            transform: scale(1.03) rotate(1deg);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 0 3px #ffd700, 0 0 20px rgba(201, 168, 76, 0.6);
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        @keyframes floatVertical {
+            0% {
+                transform: translateY(-3%) rotate(-1deg);
+            }
+            100% {
+                transform: translateY(3%) rotate(1deg);
+            }
+        }
+
+        /* Адаптация под экраны */
+        @media (max-width: 1024px) {
+            .floating-art {
+                width: 120px;
+                height: 60vh;
+                max-height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .floating-art {
+                width: 80px;
+                height: 50vh;
+                max-height: 400px;
+            }
+            .floating-art-container {
+                padding: 0 1%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .floating-art {
+                width: 60px;
+                height: 40vh;
+                max-height: 300px;
+            }
+        }
+
+        .page-section .manuscript-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-section:not(.page-2-bg) .egyptian-pillar {
+            display: none !important;
+        }
+
+        .page-2-bg .egyptian-pillar {
+            display: flex !important;
+        }
+
+        /* --- УЛУЧШЕНИЯ ДЛЯ МОБИЛЬНОЙ ЧИТАЕМОСТИ --- */
+        .manuscript-content p {
+            margin-bottom: 0.8rem;
+            text-indent: 1.5em;
+        }
+
+        .manuscript-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .manuscript {
+                padding: 1.2rem 1.5rem !important;
+                max-width: 95% !important;
+                min-width: 90% !important;
+            }
+            .manuscript-content {
+                font-size: clamp(0.8rem, 2.2vw, 1rem) !important;
+                line-height: 1.8 !important;
+                max-height: 50vh !important;
+                padding: 0 0.2rem !important;
+            }
+            .manuscript-content p {
+                text-indent: 1.2em;
+            }
+            .manuscript-header h2 {
+                font-size: clamp(1rem, 3.5vw, 1.6rem) !important;
+            }
+            .manuscript-container {
+                padding: 0 2% !important;
+                align-items: center !important;
+            }
+            .floating-art {
+                width: 60px !important;
+                height: 35vh !important;
+                max-height: 300px !important;
+            }
+            .floating-art-container {
+                padding: 0 0.5% !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .manuscript {
+                padding: 0.8rem 1rem !important;
+                max-width: 98% !important;
+                min-width: 95% !important;
+                border-radius: 8px 2px 8px 2px !important;
+            }
+            .manuscript-content {
+                font-size: clamp(0.7rem, 2.5vw, 0.9rem) !important;
+                line-height: 1.7 !important;
+                max-height: 45vh !important;
+            }
+            .manuscript-content p {
+                text-indent: 1em;
+                margin-bottom: 0.6rem;
+            }
+            .manuscript-header h2 {
+                font-size: clamp(0.8rem, 4vw, 1.2rem) !important;
+            }
+            .manuscript-header {
+                padding-bottom: 0.5rem !important;
+                margin-bottom: 0.8rem !important;
+            }
+            .manuscript-footer {
+                margin-top: 0.8rem !important;
+                padding-top: 0.5rem !important;
+                font-size: 1rem !important;
+                letter-spacing: 0.8rem !important;
+            }
+            .floating-art {
+                width: 45px !important;
+                height: 25vh !important;
+                max-height: 200px !important;
+                border-radius: 8px 2px 8px 2px !important;
+            }
+            .egyptian-pillar {
+                width: 25px !important;
+                height: 40% !important;
+            }
+            .egyptian-god {
+                font-size: 1rem !important;
+            }
+            .pillar-decoration {
+                padding: 0.5rem 0.1rem !important;
+                gap: 0.3rem !important;
+                min-height: 30% !important;
+            }
+            .left-pillar {
+                left: 2px !important;
+            }
+            .right-pillar {
+                right: 2px !important;
+            }
+            .page2 nav .bg-select-nav {
+                width: 33.333vw !important;
+            }
+            .nav-icons span {
+                font-size: 0.5rem !important;
+            }
+            .page2 nav img {
+                width: calc(var(--nav-height) - 1.5rem) !important;
+            }
+        }
+
+        /* Дополнительные улучшения для экранов до 400px */
+        @media (max-width: 400px) {
+            .manuscript {
+                padding: 0.6rem 0.8rem !important;
+            }
+            .manuscript-content {
+                font-size: clamp(0.6rem, 2.8vw, 0.8rem) !important;
+                line-height: 1.6 !important;
+                max-height: 40vh !important;
+            }
+            .floating-art {
+                width: 35px !important;
+                height: 20vh !important;
+                max-height: 150px !important;
+            }
+        }
+
+        /* --- КОНЕЦ ДОПОЛНИТЕЛЬНОГО CSS --- */
+    </style>
+</head>
+
+<body>
+    <!-- page 0 -->
+    <div class="page page0">
+        <img src="./images/SUPERCELL-logo.png" alt="">
+    </div>
+    <!-- page 1 -->
+    <div class="page page1">
+        <div class="loading-container">
+            <div class="loading-hints">hello world</div>
+            <div class="loading">
+                <div class="loading-number">0%</div>
+                <div class="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+    <!-- page 2 -->
+    <div class="page page2">
+        <!-- navbar -->
+        <nav>
+            <div class="bg-select-nav"></div>
+            <div class="icon-nav-container">
+                <!-- 1 -->
+                <div class="nav-icons">
+                    <img src="./images/1nav-icon.png" alt="">
+                    <span>hello world</span>
+                </div>
+                <!-- 2 -->
+                <div class="nav-icons">
+                    <img src="./images/2nav-icon.png" alt="">
+                    <span>hello world</span>
+                </div>
+                <!-- 3 -->
+                <div class="nav-icons">
+                    <img src="./images/3nav-icon.png" alt="">
+                    <span style="opacity: 1; bottom: 0.5rem;">Memorandum</span>
+                </div>
+                <!-- 4 -->
+                <div class="nav-icons">
+                    <img src="./images/4nav-icon.png" alt="">
+                    <span>hello world</span>
+                </div>
+                <!-- 5 -->
+                <div class="nav-icons">
+                    <img src="./images/5nav-icon.png" alt="">
+                    <span>hello world</span>
+                </div>
+            </div>
+        </nav>
+        <!-- content -->
+        <main class="main-content">
+            <!-- 0 - PAGE 0 (Gifts) -->
+            <section class="page-section page-0-bg">
+                <div class="renaissance-bg renaissance-egypt1"></div>
+                <div class="floating-art-container">
+                    <img src="./images/my-egypt-left.jpg" alt="Egyptian Art Left" class="floating-art left">
+                    <img src="./images/my-egypt-right.jpg" alt="Egyptian Art Right" class="floating-art right">
+                </div>
+                <div class="manuscript-container">
+                    <div class="manuscript">
+                        <div class="manuscript-header">
+                            <h2>📜 Papyrus on profit</h2>
+                            <div class="manuscript-decoration">✦ ✦ ✦</div>
+                        </div>
+                        <div class="manuscript-content">
+                            <p>Gifts and promotions from Supercell:</p>
+                            <p><a href="https://supercell.com/clashroyale-gift/en/" target="_blank">https://supercell.com/clashroyale-gift/en/</a></p>
+                            <p>Find tournaments and test your strength against the best players from around the world:</p>
+                            <p><a href="https://www.game.tv/ru/find-tournaments/clash-royale-tournaments" target="_blank">https://www.game.tv/ru/find-tournaments/clash-royale-tournaments</a></p>
+                            <p><a href="https://liquipedia.net/clashroyale/C-Tier_Tournaments" target="_blank">https://liquipedia.net/clashroyale/C-Tier_Tournaments</a></p>
+                            <p><a href="https://cyberhero.t2.ru/cups" target="_blank">https://cyberhero.t2.ru/cups</a></p>
+                            <p>And so, the wisdom of Egypt echoes through time, reminding us that true wealth lies not in gold, but in knowledge and the bonds we forge with one another.</p>
+                        </div>
+                        <div class="manuscript-footer">
+                            <span>☥</span>
+                            <span>𓂀</span>
+                            <span>☥</span>
+                        </div>
+                    </div>
+                    <div class="egyptian-pillar left-pillar">
+                        <div class="pillar-decoration">
+                            <div class="egyptian-god">𓃥</div>
+                            <div class="egyptian-god">𓃠</div>
+                            <div class="egyptian-god">𓃢</div>
+                        </div>
+                    </div>
+                    <div class="egyptian-pillar right-pillar">
+                        <div class="pillar-decoration">
+                            <div class="egyptian-god">𓃥</div>
+                            <div class="egyptian-god">𓃠</div>
+                            <div class="egyptian-god">𓃢</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 1 - PAGE 1 (Wiki) -->
+            <section class="page-section page-1-bg">
+                <div class="renaissance-bg renaissance-egypt2"></div>
+                <div class="floating-art-container">
+                    <img src="./images/anubis-left.jpg" alt="Egyptian Art Left" class="floating-art left">
+                    <img src="./images/anubis-right.jpg" alt="Egyptian Art Right" class="floating-art right">
+                </div>
+                <div class="manuscript-container">
+                    <div class="manuscript">
+                        <div class="manuscript-header">
+                            <h2>📜 Papyrus of knowledge</h2>
+                            <div class="manuscript-decoration">✦ ✦ ✦</div>
+                        </div>
+                        <div class="manuscript-content">
+                            <p><strong>WWW.RoyaleAPI.com:</strong> This is the primary and most authoritative source of analytics. It is used by both casual and professional players, offering unique tools not found anywhere else.</p>
+                            <p>The following features are especially valuable for active players:</p>
+                            <p><strong>Clan Wars Tools:</strong> Help analyze the results and performance of members.</p>
+                            <p><strong>Advanced Deck Search:</strong> Allows you to search for the best decks for any mode with multiple filters.</p>
+                            <p><strong>Matchup Analysis:</strong> Shows how successfully one deck will play against another.</p>
+                            <p>Deck search by card: <a href="https://royaleapi.com/decks/popular" target="_blank">https://royaleapi.com/decks/popular</a> — here you can find decks suited to specific cards, with win rate and playstyle analysis.</p>
+                            <p>Deck search by card: <a href="https://www.brawl.one/clash-royale/card-decks" target="_blank">https://www.brawl.one/clash-royale/card-decks</a> — here you can find decks suited to specific cards, with win rate and playstyle analysis.</p>
+                            <p>List of all cards: <a href="https://www.brawl.one/clash-royale/cards" target="_blank">https://www.brawl.one/clash-royale/cards</a> — a complete catalog of cards with filters by rarity, type, and elixir cost.</p>
+                            <p>Player search: <a href="https://www.brawl.one/clash-royale/player-lookup" target="_blank">https://www.brawl.one/clash-royale/player-lookup</a> — to view the profile, stats, and current deck of any player by their tag.</p>
+                            <p><a href="https://statsroyale.com/" target="_blank">https://statsroyale.com/</a> is a popular assistant for Clash Royale, developed by Overwolf Ltd, it provides a wide range of tools for analyzing the game and improving your skills.</p>
+                            <p>Use these resources wisely, and may the wisdom of the pharaohs guide your battles!</p>
+                        </div>
+                        <div class="manuscript-footer">
+                            <span>☥</span>
+                            <span>𓂀</span>
+                            <span>☥</span>
+                        </div>
+                    </div>
+                    <div class="egyptian-pillar left-pillar">
+                        <div class="pillar-decoration">
+                            <div class="egyptian-god">𓃥</div>
+                            <div class="egyptian-god">𓃠</div>
+                            <div class="egyptian-god">𓃢</div>
+                        </div>
+                    </div>
+                    <div class="egyptian-pillar right-pillar">
+                        <div class="pillar-decoration">
+                            <div class="egyptian-god">𓃥</div>
+                            <div class="egyptian-god">𓃠</div>
+                            <div class="egyptian-god">𓃢</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 2 - PAGE 2 (Memorandum) - БЕЗ ИЗМЕНЕНИЙ -->
+            <section class="page-section page-2-bg">
+                <div class="cr-character left-characters">
+                    <div class="character character-1">
+                        <img src="./images/cr-knight.png" alt="Knight" class="char-img">
+                        <span class="char-name">Ram Rider</span>
+                    </div>
+                    <div class="character character-2">
+                        <img src="./images/cr-archer.png" alt="Archer" class="char-img">
+                        <span class="char-name">Electro Wizard</span>
+                    </div>
+                    <div class="character character-3">
+                        <img src="./images/cr-giant.png" alt="Giant" class="char-img">
+                        <span class="char-name">Monk</span>
+                    </div>
+                </div>
+
+                <div class="battle-center-content">
+                    <div class="clan-info-container">
+                        <div class="clan-header">
+                            <span class="clan-icon">☥</span>
+                            <h2 class="clan-name">Clan "Eye of Horus"</h2>
+                            <span class="clan-icon">☥</span>
+                        </div>
+                        <div class="clan-description">
+                            <p>We are a clan of warriors, united by the spirit of the Ancient Egyptian conquering god Horus, and the might of Clash Royale! Our goal is to win with the honor and wisdom of the pharaohs. Join us in battles for glory and treasure! We value team spirit and respect for our opponents. Our clan is international, and we welcome every active player from any country. We hope you enjoy it and learn how to play and communicate with your clanmates. Happy gaming.</p>
+                        </div>
+                    </div>
+
+                    <div class="decks-container">
+                        <button class="deck-btn deck-btn-1" data-deck="1">
+                            <span class="deck-label">Best Deck 1</span>
+                            <span class="deck-arrow">▼</span>
+                        </button>
+                        <button class="deck-btn deck-btn-2" data-deck="2">
+                            <span class="deck-label">Best Deck 2</span>
+                            <span class="deck-arrow">▼</span>
+                        </button>
+                        <button class="deck-btn deck-btn-3" data-deck="3">
+                            <span class="deck-label">Best Deck 3</span>
+                            <span class="deck-arrow">▼</span>
+                        </button>
+                        <button class="deck-btn deck-btn-4" data-deck="4">
+                            <span class="deck-label">Best Deck 4</span>
+                            <span class="deck-arrow">▼</span>
+                        </button>
+                    </div>
+
+                    <div class="deck-preview" id="deckPreview">
+                        <div class="deck-preview-content">
+                            <span class="deck-close-btn">&times;</span>
+                            <img src="./images/deck1-preview.jpg" alt="Deck Preview" class="deck-preview-img" id="deckPreviewImg">
+                            <div class="deck-preview-label" id="deckPreviewLabel">Best Deck 1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cr-character right-characters">
+                    <div class="character character-4">
+                        <img src="./images/cr-wizard.png" alt="Wizard" class="char-img">
+                        <span class="char-name">Ronin</span>
+                    </div>
+                    <div class="character character-5">
+                        <img src="./images/cr-prince.png" alt="Prince" class="char-img">
+                        <span class="char-name">Mega Knight</span>
+                    </div>
+                    <div class="character character-6">
+                        <img src="./images/cr-dragon.png" alt="Dragon" class="char-img">
+                        <span class="char-name">Hog Rider</span>
+                    </div>
+                </div>
+            </section>
+            <!-- 3 - PAGE 3 (Clan) -->
+            <section class="page-section page-3-bg">
+                <div class="renaissance-bg renaissance-egypt3"></div>
+                <div class="floating-art-container">
+                    <img src="./images/tot-left.jpg" alt="Egyptian Art Left" class="floating-art left">
+                    <img src="./images/tot-right.jpg" alt="Egyptian Art Right" class="floating-art right">
+                </div>
+                <div class="manuscript-container">
+                    <div class="manuscript">
+                        <div class="manuscript-header">
+                            <h2>📜 Papyrus on Communication</h2>
+                            <div class="manuscript-decoration">✦ ✦ ✦</div>
+                        </div>
+                        <div class="manuscript-content">
+                            <p>Dear clanmates! Our primary language is English. Communication within our clan takes place via email, if necessary. This is due to the clan's international nature and the global situation.</p>
+                            <p>We don't know which countries might become enemies. There are no enemies here, only players. Politics and personal conflicts are not discussed in the game chat; punishment for doing so is demotion or expulsion from the clan. The game chat is not intended for discussing global world issues.</p>
+                            <p>We do not use instant messengers due to the potential for identifying a person. We kindly ask you to refrain from using slang or jargon, as players come from different countries and use translators, which may translate incorrectly.</p>
+                            <p>You can exchange emails with individual clanmates through the clan leader. You can send your suggestions and questions to the leader by email. Introduce yourself in the email using your in-game nickname.</p>
+                            <p>The clan leader's email address is: <strong>Timurjei@gmail.com</strong></p>
+                            <p>May the wisdom of the pharaohs guide our communication and strengthen our clan!</p>
+                        </div>
+                        <div class="manuscript-footer">
+                            <span>☥</span>
+                            <span>𓂀</span>
+                            <span>☥</span>
+                        </div>
+                    </div>
+                    <div class="egyptian-pillar left-pillar">
+                        <div class="pillar-decoration">
+                            <div class="egyptian-god">𓃥</div>
+                            <div class="egyptian-god">𓃠</div>
+                            <div class="egyptian-god">𓃢</div>
+                        </div>
+                    </div>
+                    <div class="egyptian-pillar right-pillar">
+                        <div class="pillar-decoration">
+                            <div class="egyptian-god">𓃥</div>
+                            <div class="egyptian-god">𓃠</div>
+                            <div class="egyptian-god">𓃢</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 4 - PAGE 4 (Rules) -->
+            <section class="page-section page-4-bg">
+                <div class="renaissance-bg renaissance-egypt4"></div>
+                <div class="floating-art-container">
+                    <img src="./images/pharaoh-left.jpg" alt="Egyptian Art Left" class="floating-art left">
+                    <img src="./images/pharaoh-right.jpg" alt="Egyptian Art Right" class="floating-art right">
+                </div>
+                <div class="manuscript-container">
+                    <div class="manuscript">
+                        <div class="manuscript-header">
+                            <h2>📜 Papyrus about the rules</h2>
+                            <div class="manuscript-decoration">✦ ✦ ✦</div>
+                        </div>
+                        <div class="manuscript-content">
+                            <p><strong>Participation in clan wars is mandatory.</strong> Skipping without warning or a valid reason will result in a warning, and repeated violations will result in expulsion from the clan.Decisions on expulsion will be made by clan leaders.</p>
+                            <p><strong>Regular game activity is required.</strong> A minimum of 50 card donations per week is required. This is necessary to allow clan members to develop their decks.</p>
+                            <p><strong>Insults, threats, bullying, and aggressive arguments in chat are prohibited.</strong> Violations will result in banning or expulsion from the clan. Spamming emojis and repetitive messages in clan chat are prohibited. Do not disturb other players.</p>
+                            <p><strong>Politeness and mutual assistance are encouraged.</strong> Helping newcomers, analyzing mistakes, and sharing working decks is encouraged. Account level requirements are 6500 and a minimum king level of 13.</p>
+                            <p><strong>Rules for leadership (elders, co-leaders, clan leader):</strong></p>
+                            <p>Do not abuse your privileges. Kick players without explanation or changing clan settings without the clan leader's approval is a violation. Punishment will include demotion.</p>
+                            <p>Coordinate important decisions. Rank promotions/demotions, changing requirements, and kicking top players are explained in chat or discussed with the leader.</p>
+                            <p>Answer questions and assist newcomers. Leaders are expected to moderate the chat, resolve disputes, and maintain a positive atmosphere.</p>
+                            <p><strong>Specifics of clan wars:</strong> Ships are not attacked. If a player is unable to play at the scheduled time, they must notify everyone in chat in advance. Focus on the Colosseum and the best rewards in the final battle. We compete for the best place in the finals.</p>
+                            <p>Follow these rules, and our clan will prosper like the gardens of the Nile!</p>
+                        </div>
+                        <div class="manuscript-footer">
+                            <span>☥</span>
+                            <span>𓂀</span>
+                            <span>☥</span>
+                        </div>
+                    </div>
+                    <div class="egyptian-pillar left-pillar">
+                        <div class="pillar-decoration">
+                            <div class="egyptian-god">𓃥</div>
+                            <div class="egyptian-god">𓃠</div>
+                            <div class="egyptian-god">𓃢</div>
+                        </div>
+                    </div>
+                    <div class="egyptian-pillar right-pillar">
+                        <div class="pillar-decoration">
+                            <div class="egyptian-god">𓃥</div>
+                            <div class="egyptian-god">𓃠</div>
+                            <div class="egyptian-god">𓃢</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- AUDIO SETUP ---
+            const startSound = new Audio('./audio/start-sound.mp3');
+            const bgMusic = new Audio('./audio/menu-sound.mp3');
+            bgMusic.loop = true;
+
+            let musicStarted = false;
+
+            function playStartSound() {
+                if (!musicStarted) {
+                    startSound.play().catch(e => console.log('Start sound play blocked'));
+                    startSound.onended = function() {
+                        bgMusic.play().catch(e => console.log('BG music play blocked'));
+                        musicStarted = true;
+                    };
+                    setTimeout(() => {
+                        if (!musicStarted) {
+                            bgMusic.play().catch(e => console.log('BG music delayed play blocked'));
+                            musicStarted = true;
+                        }
+                    }, 3000);
+                }
+            }
+
+            document.addEventListener('click', playStartSound);
+            document.addEventListener('touchstart', playStartSound);
+            setTimeout(playStartSound, 100);
+
+            // --- ОСТАЛЬНАЯ ЛОГИКА ---
+            let loadingBarContainer = document.querySelector('.loading-bar');
+            let loadingNumberContainer = document.querySelector('.loading-number');
+            let hintsContainer = document.querySelector('.loading-hints');
+            let loadingPercentual;
+            let X_ValueSelect;
+            let page0 = document.querySelector('.page0');
+            let page1 = document.querySelector('.page1');
+            let page2 = document.querySelector('.page2');
+            let vw = window.innerWidth / 100;
+
+            let audioMenu = bgMusic;
+
+            let navIconsContainer = document.querySelectorAll(".nav-icons");
+            let navIconDescription = [
+                'Gifts', 'Wiki', 'Memorandum', 'Clan', 'Rules'
+            ];
+
+            navIconsContainer.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    navIconsContainer.forEach((item, index) => {
+                        item.style.flex = '1';
+                        item.querySelector('img').style.transform = 'scale(1)';
+                        item.querySelector('span').style.opacity = 0;
+                        item.querySelector('span').style.bottom = '0rem';
+                    });
+                    item.style.flex = '2';
+                    item.querySelector('img').style.transform = 'scale(1.3) translateY(-1.3rem)';
+                    item.querySelector('span').style.opacity = 1;
+                    item.querySelector('span').innerHTML = navIconDescription[index];
+                    item.querySelector('span').style.bottom = '0.5rem';
+
+                    vw = window.innerWidth / 100;
+                    X_ValueSelect = index * 33.333 / 2 * vw;
+                    document.querySelector(".bg-select-nav").style.left = X_ValueSelect + "px";
+                    document.querySelector('.page2 main').style.right = index * 100 + 'vw';
+
+                    window.addEventListener('resize', () => {
+                        vw = window.innerWidth / 100;
+                        X_ValueSelect = index * 33.333 / 2 * vw;
+                        document.querySelector(".bg-select-nav").style.left = X_ValueSelect + "px";
+                    });
+                });
+            });
+
+            function showLoadingScreen() {
+                page2.classList.add('not-visible');
+                loadingPercentual = 0;
+                loadingBarContainer.style.transform = 'translateX(-100%)';
+                page1.classList.remove('invisible');
+
+                let HintLength = hintsArray.length;
+                let randomHint = hintsArray[Math.floor(Math.random() * HintLength)];
+                let randomHintString = randomHint.toString();
+                let randomHintStringWithBr;
+                if (randomHintString.includes('...')) {
+                    randomHintStringWithBr = randomHintString;
+                } else {
+                    randomHintStringWithBr = randomHintString.replace(/\./g, '. <br>');
+                }
+                hintsContainer.innerHTML = randomHintStringWithBr;
+
+                let LoadingInterval = setInterval(() => {
+                    if (loadingPercentual < 50) {
+                        loadingPercentual += 1;
+                    } else { loadingPercentual += 5; }
+                    loadingNumberContainer.innerHTML = loadingPercentual + "%";
+                    let cssNumber = 100 - loadingPercentual;
+                    loadingBarContainer.style.transform = 'translateX(-' + cssNumber + '%)';
+
+                    if (loadingPercentual >= 100) {
+                        clearInterval(LoadingInterval);
+                        loadingNumberContainer.innerHTML = '100%';
+                        page1.style.transition = 'all 1s';
+                        page1.style.opacity = 0;
+
+                        setTimeout(() => {
+                            page1.classList.add('not-visible');
+                            bgMusic.play().catch(e => console.log('BG music resume blocked'));
+                            page2.classList.remove('not-visible');
+                        }, 900);
+                    }
+                }, 50);
+            }
+
+            if (!page0.classList.contains('not-visible')) {
+                setTimeout(() => {
+                    page0.classList.add('not-visible');
+                    showLoadingScreen();
+                }, 3000);
+            }
+
+            let hintsArray = [
+                '10 Elixir is the maximum you can hold.',
+                '2v2 Battle allows you to collect chests with a friend, Clanmate or another player - without the risk of losing Trophies!',
+                'A Challenge Tournament ends at either 12 wins or 3 losses - whichever comes first.',
+                'All cards and towers are level 11 in Friendly Battles.',
+                'All Cards are created equally, even the Royal Giant.',
+                'All Cards can be upgraded to level 14 - that\'s the max level.',
+                'Break the Dark Princes shield first, then you can start to whittle down his hitpoints.',
+                'Calling Sparky a "trash can on wheels" hurts her feelings.',
+                'Cards come in five levels of rarity: Common, Rare, Epic, Legendary and Champion.',
+                'Collect a free Epic Card from the Shop every Sunday!',
+                'Despite the Ice Wizard being freezing cold, he has a handlebar moustache that\'s too hot for TV.',
+                'Donating cards to your Clan gives experience and Gold, and makes you feel all warm and fuzzy inside.',
+                'Don\'t run with a mouthful of Double Trouble Gum! Unless you\'ve had years of didgeridoo lessons.',
+                'During a 2v2 Battle, your teammate\'s cards and Elixir are shown next to their name.',
+                'Elixir production is doubled during the final 60 seconds.',
+                'Epic Chests can be won from battle, but they\'re incredibly rare!',
+                'Giant Chests can be won from battle, but they\'re quite rare!',
+                'Giant Chests contain a huge amount of Common and Rare Cards, but few Epic Cards.',
+                'Giant Skeleton carries a large bomb, which he carelessly drops when destroyed. Oops!',
+                'Golems target buildings and ignore troops.',
+                'The Golem explodes when destroyed and splits into two smaller Golemites.',
+                'Golem has a heart made of stone.',
+                'Hog Riders can jump over the river.',
+                'How many Elite Barbarians does it take to hoist a sail?',
+                'If you\'re feeling warm feelings towards the Princess, it\'s probably because you\'re on fire.',
+                'If you\'ve been playing Clash Royale for a while, consider taking a break !',
+                'In Clan Wars, War Decks use your own card levels - so your whole Card Collection is important.',
+                'In Clan Wars, you can contribute to your Clan even with only one War Deck!',
+                'In 2v2 Battle, your opponents are selected based on your team\'s skill level.',
+                'Legendary Cards can appear in the Shop once you\'ve reached Arena 10. ',
+                'Legendary Chests can be won from battle, but they\'re incredibly rare!',
+                'Legendary Chests contain a Legendary Card from any Arena!',
+                'Lure troops to your side of the Arena to engage them with your Crown Towers.',
+                'Make sure to check the Shop each day to see what\'s new !',
+                'Mother Witch may be old, but she wields powerful magic!',
+                'One day, Wall Breakers realized that they could do a lot more damage if they THREW the bomb instead of sat beside it. Imagine that...',
+                'Overkill isn\'t in Sparky\'s vocabulary.',
+                'P.E.K.K.A: No-one knows what\'s behind that mask.Maybe even another mask.',
+                'The Rage Spell increases movement and attack speed.',
+                'Royal Giants target buildings from range and ignore enemy troops.',
+                'Sometimes holding on to a card is the best play to make.',
+                'Sometimes it\'s worth pushing for a three - Crown victory.Sometimes securing two Crowns is the smarter play.',
+                'Spectate Tournament games by tapping the "eye" icon on the tournament leaderboard.',
+                'Tesla cannot be damaged while underground, and only pops up when enemy troops are in range.',
+                'The Bandit is invulnerable while dashing.',
+                'The Bowler is a big blue dude who digs the simple things in life - Dark Elixir drinks and throwing rocks.',
+                'The Graveyard spell starts a surprise Skeleton party anywhere in the Arena. Yay!',
+                'The Lava Hound is a majestic flying beast. The Lava Pups are less majestic angry babies.',
+                'The Lumberjack and The Log go way back...',
+                'The Miner can burrow his way underground and appear anywhere in the Arena. It\'s not magic, it\'s a shovel.',
+                'The selection of cards available in the Shop refreshes every 24 hours.',
+                'The Wizard can control all elements, except his hair.',
+                'There are three types of card: Troops, Buildings and Spells.',
+                'Three Musketeers pack triple the punch of one, at a little over double the cost. Value!',
+                'The Tombstone releases a group of Skeletons when destroyed.',
+                'Trade Tokens can be found in Special Challenges, Pass Royale, and the Shop.',
+                'Trophies that you win are deducted from your opponent\'s Trophies!',
+                'TV Royale contains some of the best games played recently. Watch and learn!',
+                'Use Trade Tokens to swap cards with your Clanmates - even Legendary Cards!',
+                'Using Elixir efficiently is the key to victory.',
+                'Visit the Trader in Clan Wars to trade cards!',
+                'We\'ve done the math: 2 v2 Battle is at least twice the fun of anything else .Probably more.',
+                'When you reach a new Arena, a special one-time "Arena Pack" will be available to purchase from the Shop.',
+                'X-Bows and Mortars can directly damage your opponent\'s Crown Towers if positioned near the middle.',
+                'You can\'t Clone a Clone.',
+                'You can mute your opponent during each battle from the emote button.',
+                'You can see when friends are online and spectate their battles from the friends list.',
+                'You receive Gold for each win, even when your chest slots are full.',
+                'Your King Level indicates the strength of your King Tower and Princess Towers.',
+                'Your opponents are selected based on your Trophy count.'
+            ];
+
+            // ===== DECK PREVIEW =====
+            const deckBtns = document.querySelectorAll('.deck-btn');
+            const deckPreview = document.getElementById('deckPreview');
+            const deckPreviewImg = document.getElementById('deckPreviewImg');
+            const deckPreviewLabel = document.getElementById('deckPreviewLabel');
+            const closeBtn = document.querySelector('.deck-close-btn');
+
+            const deckImages = {
+                '1': './images/deck1-preview.jpg',
+                '2': './images/deck2-preview.jpg',
+                '3': './images/deck3-preview.jpg',
+                '4': './images/deck4-preview.jpg'
+            };
+
+            const deckLabels = {
+                '1': 'Best Deck 1 - Clan build',
+                '2': 'Best Deck 2 - Clan build',
+                '3': 'Best Deck 3 - Clan build',
+                '4': 'Best Deck 4 - Clan build'
+            };
+
+            deckBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const deckNumber = this.dataset.deck;
+                    const imgSrc = deckImages[deckNumber] || './images/default-deck.jpg';
+                    const label = deckLabels[deckNumber] || `Best Deck ${deckNumber}`;
+                    deckPreviewImg.src = imgSrc;
+                    deckPreviewImg.alt = label;
+                    deckPreviewLabel.textContent = label;
+                    deckPreview.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            function closePreview() {
+                deckPreview.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            closeBtn.addEventListener('click', closePreview);
+            deckPreview.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closePreview();
+                }
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && deckPreview.classList.contains('active')) {
+                    closePreview();
+                }
+            });
+
+            // ===== CHARACTERS INTERACTION =====
+            document.querySelectorAll('.char-img').forEach(char => {
+                char.addEventListener('click', function() {
+                    const name = this.parentElement.querySelector('.char-name');
+                    if (name) {
+                        name.style.opacity = '1';
+                        name.style.transform = 'scale(1.2)';
+                        setTimeout(() => {
+                            name.style.transform = 'scale(1)';
+                        }, 500);
+                    }
+                    this.style.transform = 'scale(1.5) rotate(10deg)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1) rotate(0deg)';
+                    }, 500);
+                });
+            });
+
+            document.addEventListener('click', function() {
+                if (!musicStarted) {
+                    startSound.play().catch(e => {});
+                    setTimeout(() => {
+                        bgMusic.play().catch(e => {});
+                        musicStarted = true;
+                    }, 500);
+                }
+            }, { once: true });
+
+        });
+    </script>
+</body>
+
+</html>
